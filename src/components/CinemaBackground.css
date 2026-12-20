@@ -1,0 +1,89 @@
+
+.cinema-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #1b0b08;
+}
+
+.cinema-wall {
+  position: absolute;
+  top: -35%;
+  left: -22%;
+  width: 145%;
+  height: 175%;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: clamp(190px, 27vh, 280px);
+  gap: 12px;
+
+  transform: rotate(-7deg);
+}
+
+.cinema-tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: #29130e;
+  border: 3px solid #170805;
+  border-radius: 7px;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.cinema-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: brightness(1.15) saturate(1.15);
+}
+
+/* Cinematic overlay */
+.cinema-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(24, 7, 5, 0.25),
+      rgba(24, 7, 5, 0.12),
+      rgba(24, 7, 5, 0.25)
+    ),
+    rgba(15, 5, 3, 0.12);
+}
+
+@media (max-width: 768px) {
+  .cinema-wall {
+    top: -20%;
+    left: -48%;
+    width: 195%;
+    height: 150%;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+    gap: 9px;
+
+    transform: rotate(-6deg);
+  }
+
+  .cinema-overlay {
+    background: rgba(15, 5, 3, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-wall {
+    transform: none;
+  }
+}
