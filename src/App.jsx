@@ -32,8 +32,8 @@ const initialForm = {
 
 const shows = [
   { id: "show-10", time: "10:00 AM", label: "MORNING SHOW" },
-  { id: "show-12", time: "12:00 PM", label: "NOON SHOW" },
-  { id: "show-2", time: "2:00 PM", label: "AFTERNOON SHOW" },
+  { id: "show-12", time: "11:50 AM", label: "NOON SHOW" },
+  { id: "show-2", time: "1:40 PM", label: "AFTERNOON SHOW" },
 ];
 
 function App() {
