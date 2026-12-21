@@ -1,5 +1,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
+import PaymentScreen from "./PaymentScreen";
+import BookingConfetti from "./BookingConfetti";
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,6 +27,8 @@ export default function SeatSelection({
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [showTicket, setShowTicket] = useState(false);
   const [bookingId, setBookingId] = useState("");
+  const [showPayment, setShowPayment] = useState(false);
+const [paymentCompleted, setPaymentCompleted] = useState(false);
   const demoQrValue = bookingId;
 
   const totalAmount = selectedSeats.length * TICKET_PRICE;
@@ -53,15 +57,16 @@ export default function SeatSelection({
     }
   };
 
-  const handleContinue = () => {
-    if (selectedSeats.length === 0) {
-      setBookingMessage("Please select at least one seat to continue.");
-      return;
-    }
+const handleContinue = () => {
+  if (selectedSeats.length === 0) {
+    setBookingMessage("Please select at least one seat to continue.");
+    return;
+  }
 
-    setBookingMessage("");
-    setShowConfirmation(true);
-  };
+  setBookingMessage("");
+  setPaymentCompleted(false);
+  setShowPayment(true);
+};
 
   const handlePreviewTicket = () => {
   const id =
@@ -79,7 +84,7 @@ export default function SeatSelection({
     seats: [...selectedSeats],
     ticketCount: selectedSeats.length,
     amount: totalAmount,
-    paymentStatus: "Pending",
+    paymentStatus: paymentCompleted ? "Paid" : "Pending",
     checkedIn: false,
     qrValue: id,
     createdAt: new Date().toISOString(),
@@ -90,10 +95,28 @@ export default function SeatSelection({
   setShowTicket(true);
 };
 
+if (showPayment) {
+  return (
+    <PaymentScreen
+      show={show}
+      seats={selectedSeats}
+      totalAmount={totalAmount}
+      onBack={() => {
+        setShowPayment(false);
+        setPaymentCompleted(false);
+      }}
+      onPaymentSuccess={() => {
+        setPaymentCompleted(true);
+        setShowPayment(false);
+        setShowConfirmation(true);
+      }}
+    />
+  );
+}
     // DIGITAL E-TICKET SCREEN
   if (showTicket) {
     return (
-      <section className="digital-ticket-page">
+      <section className="digital-ticket-page">\n        <BookingConfetti />
         <div className="digital-ticket-success">
           <div className="success-icon">
             <Check size={30} />
@@ -248,19 +271,20 @@ export default function SeatSelection({
             className="back-button"
             onClick={() => {
               setShowConfirmation(false);
+              setPaymentCompleted(false);
+              setBookingId("");
               setBookingMessage("");
             }}
           >
-            <ArrowLeft size={17} />
-            Edit Seats
+            <ArrowLeft size={17} /> Edit Seats
           </button>
 
-         <button
-  className="primary-button"
-  onClick={handlePreviewTicket}
->
-  Preview E-Ticket <ArrowRight size={17} />
-</button>
+          <button
+            className="primary-button"
+            onClick={handlePreviewTicket}
+          >
+            Preview E-Ticket <ArrowRight size={17} />
+          </button>
         </div>
 
         {bookingMessage && (
@@ -361,7 +385,11 @@ export default function SeatSelection({
                     {blocked ? (
                       "×"
                     ) : selected ? (
-                      <Check size={12} />
+                     <img
+  src="/rhythms-logo.jpeg"
+  alt="Arcadia Rhythms"
+  className="selected-seat-logo"
+/>
                     ) : (
                       seatNumber
                     )}

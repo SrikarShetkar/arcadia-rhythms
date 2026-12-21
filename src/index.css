@@ -3094,3 +3094,30 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+.selected-seat-logo {
+  width: 100%;
+  height: 100%;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  border-radius: 3px;
+  pointer-events: none;
+  animation: logoPop 0.22s ease-out;
+}
+
+@keyframes logoPop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+
+  75% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
